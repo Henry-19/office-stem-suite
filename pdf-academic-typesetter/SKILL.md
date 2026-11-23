@@ -13,9 +13,9 @@ A Senior Typesetting & LaTeX/Typst Engineer skill built to generate crisp, print
 
 ## 1. Core Operating Invariants
 
-1. **Engine Selection Rule:**
-   - **Typst (`typst compile`):** Default for fast, modern worksheets, handouts, and structured tables (zero dependency bloat, millisecond compiles).
-   - **XeLaTeX (`xelatex`):** Mandatory when `tikz`, `pgfplots`, `mhchem` (chemistry), or legacy LaTeX exam packages are required. **Never use `pdflatex` for Vietnamese or multi-script UTF-8 documents.**
+1. **Engine Selection Rule (Rust-First Typst Default):**
+   - **Typst (`typst compile` — Rust-Powered Native Binary):** Mandatory default for fast, modern worksheets, exams, handouts, and structured tables (zero dependency bloat, sub-50ms Rust compilation).
+   - **XeLaTeX (`xelatex`):** Reserve strictly for legacy LaTeX templates requiring `tikz`, `pgfplots`, or `mhchem`. **Never use `pdflatex` for Vietnamese or multi-script UTF-8 documents.**
 2. **Zero Raw Text Math:** Every fraction, integral, root, vector, or chemical formula MUST use proper math mode (`$...$` in Typst/LaTeX, `\dfrac{a}{b}` for display-sized fractions inside inline exam choices).
 3. **Unbreakable Question Blocks:** Wrap every exam question + its multiple-choice options (`A, B, C, D`) in `block(breakable: false)` (Typst) or `\begin{samepage}` / `needspace` (XeLaTeX) so options never split awkwardly across pages.
 4. **Visual Audit Loop:** After compiling `.pdf`, render page 1–N to PNG (`pdftoppm -png` or `typst compile --format png`) and inspect for clipped tables, overflow, or orphan headers.

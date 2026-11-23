@@ -26,5 +26,5 @@ A lightweight routing skill that guarantees every office document—especially t
 ## Universal Quality Mandates
 
 1. **Zero Raw LaTeX Leaks in Office Files:** Never leave `$...$`, `\frac`, or `a/b` plaintext approximations in Word or PDF outputs.
-2. **Pre-Flight Tool Check:** Before generating files, verify required binaries/libraries (`pandoc`, `typst`, `xelatex`, `python-docx`, `latex2mathml`, `mathml2omml`, `openpyxl`). If any is missing, output the exact 1-line install command (`pip install ...` or `winget install ...`).
+2. **Rust-Accelerated Pre-Flight Tooling:** Prefer **`typst`** (Rust native PDF engine) for instant PDF compilation and **`uv`** (`uv pip install python-docx latex2mathml mathml2omml openpyxl`) for 10x–100x faster Python package provisioning. If any tool is missing, install or invoke directly without friction.
 3. **Zero-Junk Output:** Remove intermediate `.aux`, `.log`, `.tex`, or temporary `.md` scratch files after successful compilation unless requested.

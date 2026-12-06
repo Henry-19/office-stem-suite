@@ -1,9 +1,10 @@
 ---
 name: docx-math-typesetter
 description: >-
-  Generates publication-grade Word (.docx) documents containing native, editable OMML equations
-  (100% compatible with Word Equation Editor and MathType), structured exam/lesson tables, and
-  clean page-break hygiene. Eliminates raw LaTeX leaks and broken Unicode fractions.
+  Generates publication-grade Word (.docx) with native editable OMML equations,
+  MathType compatibility, non-splitting tables, and page-break hygiene. Use when
+  generating a Word document containing math formulas, fractions, exams, or
+  MathType-editable equations.
 ---
 
 # DOCX Math & Academic Typesetter (SKILL.md)
@@ -68,6 +69,20 @@ See `references/omml-recipes.md` for copy-ready Python helpers and Pandoc refere
 
 ## 4. Pre-Delivery Verification Gate
 
-Before delivering any `.docx` file:
-1. Inspect `word/document.xml` inside the `.docx` ZIP archive to verify `<m:oMath>` tags are present and zero unparsed `$\` or `\frac` strings remain in `<w:t>` nodes.
-2. Confirm A4 page setup (`210mm x 297mm`) with standard academic margins (`top/bottom: 20mm`, `left: 25mm`, `right: 15mm` or `20mm`).
+Run `checklists/docx-audit.md`.
+
+## Common Rationalizations
+
+| Excuse | Rebuttal |
+| :--- | :--- |
+| "Use Unicode `½` or `$...$` in Word paragraphs." | Plaintext math fails Word Equation Editor and MathType conversion. Always emit `<m:oMath>`. |
+| "Skip `cantSplit` on exam tables." | Without `cantSplit` and `keep_with_next`, options A/B/C/D split across pages. |
+
+## Red Flags
+
+- Raw `$...$` or `\frac` strings inside `<w:t>` nodes in `word/document.xml`.
+- Nested `<m:oMath>` inside `<m:oMath>` from double-wrapping `mathml2omml` output.
+
+## Verification
+
+- [ ] `checklists/docx-audit.md` passes and `word/document.xml` contains `<m:oMath>` with zero raw `$` leaks.

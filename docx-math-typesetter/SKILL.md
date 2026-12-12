@@ -19,7 +19,7 @@ A specialized Word (`.docx`) engineering skill built for educators, STEM authors
 2. **Native OMML Mandatory:** All mathematical expressions MUST be injected as **Office Math Markup Language (`<m:oMath>` / `<m:oMathPara>`)** so they render crisply in Microsoft Word and can be batch-converted to **MathType** via *MathType -> Convert Equations (Word OMML to MathType)*.
 3. **Typography & Unicode Safety:**
    - Body font: `Times New Roman` (12pt/13pt) or `Calibri` (11pt) with full UTF-8 support for Vietnamese/Latin diacritics.
-   - Math font: `Cambria Math` (mandatory for OMML rendering).
+   - Math font & OMML Post-Processing (`fix_omml()`): Always post-process `mathml2omml` output so every `<m:r>` has `<w:rPr>` (`Cambria Math` + `w:sz`/`w:szCs` matching paragraph pt×2 in `<m:rPr>` → `<w:rPr>` → `<m:t>` order), `<m:limUpp>` `^` hats become stretchy `<m:acc>` (`U+0302`), and `\sqrt{...}` `<m:rad>` nodes hide empty `<m:deg/>` via `<m:radPr><m:degHide m:val="1"/></m:radPr>`.
 4. **Anti-Split Table & Question Hygiene:**
    - Set explicit `w:tblW` and cell padding (`top/bottom: 80 dxa`, `left/right: 120 dxa`).
    - Apply `w:cantSplit` to every table row and `keep_with_next = True` on question stems so A/B/C/D options never orphan onto the next page.
@@ -33,7 +33,7 @@ Choose the cleanest deterministic path available in the environment:
 | Method | Best For | Mechanism |
 | :--- | :--- | :--- |
 | **Path A: Pandoc Pipeline (Preferred)** | Markdown + LaTeX exams, lessons, papers | `pandoc input.md -o output.docx --reference-doc=template.docx` (auto-converts `$...$` and `$$...$$` to native `<m:oMath>`) |
-| **Path B: Python `python-docx` + `mathml2omml`** | Programmatic tables, dynamic forms, custom XML | `latex2mathml.converter.convert(latex)` $\rightarrow$ `mathml2omml.convert(mathml)` $\rightarrow$ `parse_xml()` inside `p._p.append()` |
+| **Path B: Python `python-docx` + `mathml2omml`** | Programmatic tables, dynamic forms, custom XML | `latex2mathml.converter.convert(latex)` $\rightarrow$ `mathml2omml.convert(mathml)` $\rightarrow$ `fix_omml()` $\rightarrow$ `parse_xml()` inside `p._p.append()` |
 
 See `references/omml-recipes.md` for copy-ready Python helpers and Pandoc reference styling.
 
